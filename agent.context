@@ -1,0 +1,35 @@
+# PitchPlay Italy - Agent Context
+
+**Current Phase:** Polish & Verification (Green & White Football Theme Applied)
+**Tech Stack:** Vanilla HTML / CSS / JS (No build step, CDN-based)
+**Project Root:** `/Users/egetulumen/.gemini/antigravity/scratch/pitchplay-italy`
+
+## Project Status
+The application is a fully functional 5-module mobile-first web app for amateur football in Italy. It was recently completely reskinned to a vibrant "Green & White Football Theme".
+- **Design System (`css/main.css`)**: Implemented. Uses variables like `--pitch-green`, `--chalk-white`, font 'Bebas Neue' for scores, 'Inter' for text. Features stadium glow effects, football field backgrounds (grass stripes), and chalk line dividers. 
+- **Icons & Mapping**: Uses Lucide icons (via CDN) and Leaflet.js for maps.
+
+## Modules Implemented
+1. **Module A - Map Hub (`css/map.css`, `js/map.js`)**: Interactive map with pitch markers, city/surface filters, and an "Open Lobbies" ticket-style panel. Green markers with white popups.
+2. **Module B - Match Center (`css/match.css`, `js/match.js`)**: Tabbed view (Upcoming, Locker Room, History). The "Locker Room" features stat inputs (+/-) for goals & assists, 1-10 peer rating sliders, and a MOTM voting grid. Deep green pitch-lined header.
+3. **Module C - VAR Room (`css/var.css`, `js/var.js`)**: Searchable index of video highlights. Custom video player overlay with a 10-15s waveform timeline trimmer and posting capability.
+4. **Module D - Golazzo Feed (`css/golazzo.css`, `js/golazzo.js`)**: TikTok-style vertical snap-scroll feed. Grass green striped background. Includes action buttons (Like, Comment, Share, VAR), heart-burst animation, and sliding comments drawer.
+5. **Module E - Profile (`css/profile.css`, `js/profile.js`)**: Ultimate Team-style 3D floating pro card with animated MOTM badge, animated stat counters, progress bars, and a 9-clip highlight portfolio grid.
+6. **Orchestrator (`js/app.js`)**: Handles bottom navigation, splash screen transition, toast notifications, and lazy-loading of modules.
+7. **Data Layer (`js/data.js`)**: Contains mock data structures for pitches, users, matches, comments, and clips.
+
+## Pending Tasks / Next Steps (If Ai needs to continue)
+- The core functionality is mocked out via `data.js`. Next logical steps would involve converting these mock data calls to actual backend API calls (e.g., REST or GraphQL endpoints).
+- Implementing real video processing/trimming logic on a backend service (since the current VAR Room just uses a UI simulation).
+- Creating real user authentication flows.
+- Optimizing media assets for a real production deployment.
+
+## Existing Bugs / Limitations
+- All interactions are strictly client-side DOM manipulations. Reloading the page resets mutations (e.g., likes, ratings).
+- Map bounds and markers are hard-coded for Italian cities.
+- The Golazzo feed uses a standard HTML5 `<video>` loop, not a fully optimized streaming service.
+
+## Instructions for Next AI Agent
+1. **Always run the app by opening `index.html`** in a browser; there is no Node/NPM/Vite environment setup required. 
+2. **Keep the Theme:** Strictly enforce the "Green & White" palette (`--pitch-green`, `--chalk-white`, `--text-primary`) heavily leaning into football visuals (grass textures, white chalk lines).
+3. **If adding features:** Ensure mobile-first responsiveness (max-width: 480px). Write standard ES6 JavaScript in the respective module file and load it via `app.js` or directly in `index.html`.

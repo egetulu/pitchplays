@@ -1,0 +1,383 @@
+/* =====================================================
+   PITCHPLAY ITALY — PROFILE CSS v2 (Green/White)
+   ===================================================== */
+
+/* Pro Card */
+.profile-card-wrap {
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(to bottom, rgba(0, 166, 81, 0.06), transparent);
+    padding-bottom: 24px;
+}
+
+.pro-card {
+    width: 220px;
+    aspect-ratio: 0.65;
+    border-radius: 20px;
+    position: relative;
+    background: linear-gradient(160deg, #005C2E 0%, #007A3D 40%, #00601F 100%);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow:
+        0 0 0 1px rgba(0, 166, 81, 0.2),
+        0 20px 60px rgba(0, 100, 50, 0.35),
+        0 4px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    cursor: default;
+    user-select: none;
+    animation: cardFloat 4s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0.5deg);
+    }
+
+    50% {
+        transform: translateY(-6px) rotate(-0.5deg);
+    }
+}
+
+/* Grass stripe texture on card */
+.pro-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(0deg,
+            rgba(0, 0, 0, 0.06) 0px, rgba(0, 0, 0, 0.06) 20px,
+            rgba(0, 0, 0, 0) 20px, rgba(0, 0, 0, 0) 40px);
+    pointer-events: none;
+}
+
+/* Pitch markings: center circle */
+.pro-card::after {
+    content: '';
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.card-top-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+}
+
+.card-rating {
+    font-family: var(--font-score);
+    font-size: 54px;
+    color: #fff;
+    line-height: 1;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.card-top-right {
+    text-align: right;
+}
+
+.card-position {
+    font-family: var(--font-score);
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 1px;
+}
+
+.card-nation {
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.card-avatar-wrap {
+    text-align: center;
+    padding: 10px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.card-avatar-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    border: 2.5px solid rgba(255, 255, 255, 0.4);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.card-player-name {
+    font-family: var(--font-score);
+    font-size: 22px;
+    color: #fff;
+    text-align: center;
+    letter-spacing: 2px;
+    margin-top: 6px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.card-divider {
+    height: 1px;
+    margin: 10px 0;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3), transparent);
+    position: relative;
+    z-index: 1;
+}
+
+.card-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    position: relative;
+    z-index: 1;
+}
+
+.card-stat {
+    text-align: center;
+}
+
+.card-stat-value {
+    font-family: var(--font-score);
+    font-size: 20px;
+    color: #fff;
+    line-height: 1;
+}
+
+.card-stat-label {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: 2px;
+}
+
+.card-club {
+    text-align: center;
+    margin-top: 10px;
+    font-family: var(--font-score);
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+}
+
+/* MOTM badge on card */
+.card-motm-badge {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(245, 166, 35, 0.2);
+    border: 1.5px solid rgba(245, 166, 35, 0.5);
+    padding: 3px 10px;
+    border-radius: 999px;
+    z-index: 10;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    box-shadow: 0 0 12px var(--gold-glow);
+    animation: glowPulse 2s infinite;
+    white-space: nowrap;
+}
+
+/* Stats Dashboard */
+.profile-stats-section {
+    padding: 0 16px 8px;
+}
+
+.profile-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.profile-stat-item {
+    background: #fff;
+    border-radius: var(--radius-md);
+    padding: 16px;
+    border: 1.5px solid rgba(0, 166, 81, 0.12);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.profile-stat-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--pitch-green-dark), var(--pitch-green));
+}
+
+/* Football emoji watermark */
+.profile-stat-item::after {
+    content: '⚽';
+    position: absolute;
+    right: -8px;
+    bottom: -8px;
+    font-size: 44px;
+    opacity: 0.05;
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
+
+.profile-stat-item:nth-child(2)::after {
+    content: '🎯';
+}
+
+.profile-stat-item:nth-child(3)::after {
+    content: '⭐';
+}
+
+.profile-stat-item:nth-child(4)::after {
+    content: '👑';
+}
+
+.profile-stat-icon {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.profile-stat-value {
+    font-family: var(--font-score);
+    font-size: 36px;
+    color: var(--pitch-green-dark);
+    line-height: 1;
+}
+
+.profile-stat-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-top: 4px;
+}
+
+.motm-stat-item .profile-stat-value {
+    color: #A06B00;
+}
+
+.motm-stat-item::before {
+    background: linear-gradient(to right, var(--gold), #F5A623);
+}
+
+/* Clip Grid */
+.profile-clips-section {
+    padding: 16px;
+}
+
+.clips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+}
+
+.clip-thumb {
+    aspect-ratio: 9/16;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(160deg, var(--pitch-green-dark), #005C2E);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1.5px solid rgba(0, 166, 81, 0.15);
+    transition: transform 0.2s;
+}
+
+.clip-thumb:hover {
+    transform: scale(0.97);
+}
+
+.clip-thumb-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 20px);
+}
+
+.clip-play-dot {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.clip-play-dot svg {
+    width: 24px;
+    height: 24px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.clip-thumb-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    padding: 4px 5px 5px;
+    z-index: 1;
+}
+
+.clip-thumb-likes {
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+/* Profile Header */
+.profile-header {
+    padding: 20px 16px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.profile-edit-btn {
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    background: #fff;
+    border: 1.5px solid rgba(0, 166, 81, 0.2);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.2s;
+    box-shadow: var(--shadow-card);
+}
+
+.profile-edit-btn:hover {
+    border-color: var(--pitch-green);
+    color: var(--pitch-green-dark);
+}

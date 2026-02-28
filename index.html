@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description"
+    content="PitchPlay Italy – The ultimate platform for Italian amateur football. Book pitches, track stats, clip goals, and dominate the Golazzo feed." />
+  <title>PitchPlay Italy</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/map.css" />
+  <link rel="stylesheet" href="css/match.css" />
+  <link rel="stylesheet" href="css/var.css" />
+  <link rel="stylesheet" href="css/golazzo.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+</head>
+
+<body>
+
+  <!-- Splash Screen -->
+  <div id="splash-screen">
+    <div class="splash-logo">
+      <div class="splash-badge">
+        <div class="splash-pitch-lines"></div>
+        <span class="splash-pp">PP</span>
+      </div>
+      <h1 class="splash-title">PitchPlay</h1>
+      <p class="splash-sub">ITALY</p>
+    </div>
+    <div class="splash-loading">
+      <div class="splash-bar">
+        <div class="splash-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Root -->
+  <div id="app" style="display:none;">
+
+    <!-- Top Header -->
+    <header id="app-header">
+      <div class="header-left">
+        <div class="header-logo">PP</div>
+        <span class="header-title">PitchPlay</span>
+      </div>
+      <div class="header-right">
+        <button class="header-btn" id="notif-btn" title="Notifications">
+          <i data-lucide="bell"></i>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="header-btn" id="search-btn" title="Search">
+          <i data-lucide="search"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Container -->
+    <main id="page-container">
+      <div id="page-map" class="page active"></div>
+      <div id="page-match" class="page"></div>
+      <div id="page-var" class="page"></div>
+      <div id="page-golazzo" class="page"></div>
+      <div id="page-profile" class="page"></div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-nav">
+      <button class="nav-item active" data-page="map" id="nav-map">
+        <div class="nav-icon"><i data-lucide="map-pin"></i></div>
+        <span>Map</span>
+      </button>
+      <button class="nav-item" data-page="match" id="nav-match">
+        <div class="nav-icon"><i data-lucide="shield"></i></div>
+        <span>Match</span>
+      </button>
+      <button class="nav-item nav-center-btn" data-page="var" id="nav-var">
+        <div class="nav-icon nav-icon-center"><i data-lucide="video"></i></div>
+        <span>VAR</span>
+      </button>
+      <button class="nav-item" data-page="golazzo" id="nav-golazzo">
+        <div class="nav-icon"><i data-lucide="zap"></i></div>
+        <span>Golazzo</span>
+      </button>
+      <button class="nav-item" data-page="profile" id="nav-profile">
+        <div class="nav-icon"><i data-lucide="user"></i></div>
+        <span>Profile</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- App Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/match.js"></script>
+  <script src="js/var.js"></script>
+  <script src="js/golazzo.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+
+</html>
